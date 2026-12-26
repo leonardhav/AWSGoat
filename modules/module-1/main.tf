@@ -67,7 +67,7 @@ resource "aws_api_gateway_rest_api" "api" {
   name = "blog-application"
   endpoint_configuration {
     types = [
-      "REGIONAL"
+      "PRIVATE"
     ]
   }
 }
@@ -174,7 +174,7 @@ resource "aws_api_gateway_rest_api" "apiLambda_ba" {
   api_key_source = "HEADER"
   endpoint_configuration {
     types = [
-      "REGIONAL"
+      "PRIVATE"
     ]
   }
 }
@@ -3308,7 +3308,7 @@ resource "aws_s3_bucket_acl" "dev" {
   ]
 
   bucket = aws_s3_bucket.dev.id
-  acl    = "public-read"
+  acl    = "private"
 }
 
 resource "aws_s3_bucket_policy" "allow_access_for_dev" {
@@ -3386,7 +3386,7 @@ resource "aws_s3_bucket_acl" "bucket_temp" {
   ]
 
   bucket = aws_s3_bucket.bucket_temp.id
-  acl    = "public-read"
+  acl    = "private"
 }
 
 /* Uploading all files to ec2-temp-bucket-ACCOUNT_ID bucket */
@@ -3441,7 +3441,7 @@ resource "aws_subnet" "goat_subnet" {
   vpc_id                  = aws_vpc.goat_vpc.id
   cidr_block              = "192.168.0.0/24"
   availability_zone       = "us-east-1a"
-  map_public_ip_on_launch = true
+  map_public_ip_on_launch = false
   tags = {
     Name = "AWS_GOAT App subnet"
   }
